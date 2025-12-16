@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linda Quispe - Desarrolladora Frontend</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Checkbox oculto para controlar el tema -->
+    <input type="checkbox" id="theme-toggle" class="theme-toggle">
+    
+    <!-- Contenedor principal -->
+    <div class="container">
+        <!-- Encabezado con interruptor de tema -->
+        <header class="header">
+            <div class="theme-switch-wrapper">
+                <label for="theme-toggle" class="theme-label">
+                    <div class="theme-slider">
+                        <div class="slider-ball"></div>
+                    </div>
+                    <span class="theme-text">Modo Claro</span>
+                </label>
+            </div>
+            
+            <div class="title-section">
+                <h1><i class="fas fa-user-circle"></i> Linda Quispe</h1>
+                <p class="subtitle">Desarrolladora Frontend</p>
+            </div>
+        </header>
+
+        <!-- Contenido principal -->
+        <main class="main-content">
+            <!-- Tarjeta de perfil -->
+            <article class="tarjeta-perfil">
+                <div class="perfil-header">
+                    <img src="https://i.postimg.cc/t4bh3Wz5/Whats-App-Image-2025-11-28-at-7-22-06-PM.jpg"
+                         alt="Foto de perfil de Linda Quispe"
+                         class="perfil-imagen">
+                    
+                    <div class="perfil-info">
+                        <h2 class="perfil-nombre">Linda Quispe</h2>
+                        <p class="perfil-titulo">Desarrolladora Frontend</p>
+                        <div class="perfil-ubicacion">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Lima, Perú</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="perfil-descripcion">
+                    Apasionada por crear experiencias web modernas, accesibles y responsivas. 
+                    Especializada en HTML5, CSS3, JavaScript y frameworks modernos.
+                </p>
+                
+                <!-- Botón que lleva al portafolio -->
+                <div class="botones-section">
+                    <a href="https://linda-2364.github.io/PORTAFOLIO/" 
+                       class="btn btn-primario" 
+                       target="_blank">
+                        <i class="fas fa-external-link-alt"></i> Ver Portafolio
+                    </a>
+                </div>
+            </article>
+            
+            <!-- Información adicional -->
+            <div class="info-section">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h4>Educación</h4>
+                    <p>Ingeniería de Sistemas</p>
+                    <p class="info-sub">Universidad Privada Domingo Savio</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h4>Experiencia</h4>
+                    <p>Desarrolladora Frontend</p>
+                    <p class="info-sub">TechSolutions S.A.</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h4>Ubicación</h4>
+                    <p>Santa-Cruz, Bolivia</p>
+                    <p class="info-sub">Disponible para remoto</p>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Pie de página -->
+        <footer class="footer">
+            <p>© 2023 Linda Quispe. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,444 @@
+/* =========================================
+   1. VARIABLES PARA TEMA CLARO (por defecto)
+   ========================================= */
+:root {
+    /* Colores base - Tema claro */
+    --color-fondo: #f5f7fa;
+    --color-contenedor: #ffffff;
+    --color-texto: #333333;
+    --color-texto-secundario: #666666;
+    --color-texto-terciario: #888888;
+    --color-primario: #3498db;
+    --color-primario-hover: #2980b9;
+    --color-secundario: #2ecc71;
+    --color-borde: #e0e0e0;
+    --color-sombra: rgba(0, 0, 0, 0.1);
+    --color-sombra-fuerte: rgba(0, 0, 0, 0.15);
+    --color-header: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+    --color-boton-primario: #3498db;
+    --color-boton-texto-primario: #ffffff;
+    --color-tarjeta: #ffffff;
+    --color-icono: #3498db;
+}
+
+/* =========================================
+   2. TEMA OSCURO (activado por checkbox)
+   ========================================= */
+body:has(#theme-toggle:checked) {
+    /* Colores base - Tema oscuro */
+    --color-fondo: #121212;
+    --color-contenedor: #1e1e1e;
+    --color-texto: #ffffff;
+    --color-texto-secundario: #cccccc;
+    --color-texto-terciario: #aaaaaa;
+    --color-primario: #64b5f6;
+    --color-primario-hover: #90caf9;
+    --color-secundario: #81c784;
+    --color-borde: #333333;
+    --color-sombra: rgba(0, 0, 0, 0.3);
+    --color-sombra-fuerte: rgba(0, 0, 0, 0.5);
+    --color-header: linear-gradient(135deg, #1a237e 0%, #311b92 100%);
+    --color-boton-primario: #64b5f6;
+    --color-boton-texto-primario: #ffffff;
+    --color-tarjeta: #2d2d2d;
+    --color-icono: #64b5f6;
+}
+
+/* =========================================
+   3. ESTILOS GENERALES
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Ocultar el checkbox */
+.theme-toggle {
+    display: none;
+}
+
+/* =========================================
+   4. CONTENEDOR PRINCIPAL
+   ========================================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.5s ease;
+}
+
+/* =========================================
+   5. ENCABEZADO
+   ========================================= */
+.header {
+    background: var(--color-header);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 25px var(--color-sombra);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title-section h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.title-section .subtitle {
+    font-size: 1.3rem;
+    opacity: 0.9;
+}
+
+/* =========================================
+   6. INTERRUPTOR DE TEMA
+   ========================================= */
+.theme-switch-wrapper {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px 20px;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+}
+
+.theme-label {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.theme-slider {
+    position: relative;
+    width: 70px;
+    height: 35px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 35px;
+    display: flex;
+    align-items: center;
+    padding: 0 5px;
+    transition: background-color 0.3s ease;
+}
+
+.slider-ball {
+    position: absolute;
+    width: 27px;
+    height: 27px;
+    background: white;
+    border-radius: 50%;
+    left: 5px;
+    transition: transform 0.3s ease;
+    z-index: 2;
+}
+
+/* Cuando el checkbox está marcado (tema oscuro) */
+#theme-toggle:checked ~ .container .theme-slider {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+#theme-toggle:checked ~ .container .slider-ball {
+    transform: translateX(35px);
+    background: #90caf9;
+}
+
+#theme-toggle:checked ~ .container .theme-text {
+    content: "Modo Oscuro";
+}
+
+.theme-text::after {
+    content: "Modo Claro";
+}
+
+#theme-toggle:checked ~ .container .theme-text::after {
+    content: "Modo Oscuro";
+}
+
+/* =========================================
+   7. CONTENIDO PRINCIPAL
+   ========================================= */
+.main-content {
+    flex: 1;
+}
+
+/* =========================================
+   8. TARJETA DE PERFIL
+   ========================================= */
+.tarjeta-perfil {
+    background-color: var(--color-tarjeta);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 30px var(--color-sombra);
+    margin-bottom: 40px;
+    transition: all 0.5s ease;
+    border: 1px solid var(--color-borde);
+    text-align: center;
+}
+
+.perfil-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.perfil-imagen {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--color-primario);
+    box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+}
+
+.perfil-info {
+    flex: 1;
+    max-width: 500px;
+}
+
+.perfil-nombre {
+    font-size: 2.5rem;
+    color: var(--color-primario);
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, var(--color-primario), var(--color-secundario));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.perfil-titulo {
+    font-size: 1.4rem;
+    color: var(--color-texto-secundario);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.perfil-ubicacion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-texto-terciario);
+    justify-content: center;
+}
+
+.perfil-descripcion {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--color-texto-secundario);
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--color-borde);
+    text-align: center;
+}
+
+/* =========================================
+   9. BOTONES
+   ========================================= */
+.botones-section {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 16px 48px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: none;
+    min-width: 200px;
+    justify-content: center;
+}
+
+.btn-primario {
+    background-color: var(--color-boton-primario);
+    color: var(--color-boton-texto-primario);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+}
+
+.btn-primario:hover {
+    background-color: var(--color-primario-hover);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(52, 152, 219, 0.4);
+}
+
+/* =========================================
+   10. SECCIÓN DE INFORMACIÓN
+   ========================================= */
+.info-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.info-card {
+    background-color: var(--color-tarjeta);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 5px 20px var(--color-sombra);
+    transition: all 0.5s ease;
+    border: 1px solid var(--color-borde);
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px var(--color-sombra-fuerte);
+}
+
+.info-icon {
+    font-size: 3rem;
+    color: var(--color-icono);
+    margin-bottom: 20px;
+}
+
+.info-card h4 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: var(--color-texto);
+}
+
+.info-card p {
+    color: var(--color-texto-secundario);
+    margin-bottom: 5px;
+}
+
+.info-sub {
+    font-size: 0.95rem;
+    color: var(--color-texto-terciario);
+    font-style: italic;
+}
+
+/* =========================================
+   11. PIE DE PÁGINA
+   ========================================= */
+.footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--color-texto-secundario);
+    border-top: 1px solid var(--color-borde);
+    margin-top: 20px;
+}
+
+.footer-note {
+    margin-top: 15px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.footer-note .fa-heart {
+    color: #e74c3c;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* =========================================
+   12. RESPONSIVE
+   ========================================= */
+@media (max-width: 992px) {
+    .header {
+        flex-direction: column;
+        gap: 25px;
+        text-align: center;
+    }
+    
+    .theme-switch-wrapper {
+        align-self: center;
+    }
+    
+    .perfil-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .perfil-info {
+        text-align: center;
+    }
+    
+    .perfil-ubicacion {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .perfil-imagen {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .perfil-nombre {
+        font-size: 2rem;
+    }
+    
+    .title-section h1 {
+        font-size: 2.2rem;
+    }
+    
+    .btn {
+        padding: 14px 36px;
+        font-size: 1.1rem;
+    }
+    
+    .info-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .header {
+        padding: 20px;
+    }
+    
+    .title-section h1 {
+        font-size: 1.8rem;
+    }
+    
+    .tarjeta-perfil {
+        padding: 25px;
+    }
+    
+    .perfil-nombre {
+        font-size: 1.8rem;
+    }
+    
+    .info-card {
+        padding: 20px;
+    }
+}
